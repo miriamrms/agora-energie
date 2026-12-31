@@ -161,7 +161,7 @@ public class MarcheEnergie implements Negociable {
 
     private void consommer(Offre offre, double quantite) {
         double reste = quantitesRestantes.get(offre) - quantite;
-        if (reste <= 0) {
+        if (reste <= 1e-9) {
             retirerOffre(offre);
         } else {
             quantitesRestantes.put(offre, reste);
