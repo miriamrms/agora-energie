@@ -103,6 +103,24 @@ public class MarcheEnergie implements Negociable {
         return List.copyOf(transactions);
     }
 
+     /** @return une copie non modifiable des offres de vente en attente */
+    public List<Offre> getOffresVente() {
+        return List.copyOf(offresVente);
+    }
+
+    /** @return une copie non modifiable des demandes d'achat en attente */
+    public List<Offre> getDemandesAchat() {
+        return List.copyOf(demandesAchat);
+    }
+
+    /**
+     * @param offre offre du carnet
+     * @return la quantité (kWh) pas encore échangée, ou 0 si l'offre n'est plus dans le carnet
+     */
+    public double getQuantiteRestante(Offre offre) {
+        return quantitesRestantes.getOrDefault(offre, 0.0);
+    }
+
     private List<Offre> carnet(TypeOffre type) {
         return type == TypeOffre.VENTE ? offresVente : demandesAchat;
     }
