@@ -51,6 +51,13 @@ public class DonneesDemo {
         marche.apparier(instant.minusHours(1));
         marche.retirerOffre(tropGrande);
         marche.retirerOffre(demande);
+
+        // 13:30, l'acheteur n'a pas assez d'argent (40 kWh à 0,90 € = 36 €) : échange annulé
+        Offre chere = proposer("Maison Diallo", TypeOffre.VENTE, 40, 0.90);
+        Offre sansArgent = proposer("Garage Moreau", TypeOffre.ACHAT, 40, 0.90);
+        marche.apparier(instant.minusMinutes(30));
+        marche.retirerOffre(chere);
+        marche.retirerOffre(sansArgent);
  
         // 14:00, les offres en attente
         proposer("Résidence Tilleuls", TypeOffre.VENTE, 8, 0.14);
