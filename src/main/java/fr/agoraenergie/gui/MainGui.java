@@ -14,6 +14,8 @@ import javafx.stage.Stage;
 public class MainGui extends Application{
     
     private final BorderPane racine = new BorderPane();
+    private final DonneesDemo donnees = new DonneesDemo();
+
     private boolean surMarche = true;
 
     @Override
@@ -30,7 +32,7 @@ public class MainGui extends Application{
     private void afficher() {
         racine.setTop(creerHaut());
         if (surMarche) {
-            racine.setCenter(new VueMarche());
+            racine.setCenter(new VueMarche(donnees));
         } else {
             racine.setCenter(new VueReseau());
         }
@@ -84,5 +86,5 @@ public class MainGui extends Application{
     public static void main(String[] args) {
         launch(args);
     }
-    
+
 }
