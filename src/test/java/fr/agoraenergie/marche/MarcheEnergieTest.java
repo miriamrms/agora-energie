@@ -11,14 +11,14 @@ import java.time.LocalDateTime;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
+import fr.agoraenergie.modele.membre.ProsommateurResidentiel;
 class MarcheEnergieTest {
 
     private final LocalDateTime date = LocalDateTime.of(2027, 1, 1, 12, 0);
     private final MarcheEnergie marche =
             new MarcheEnergie((vente, achat, ratio) -> 0.20, new ZoneReseau(100));
-    private final MembreCommunaute vendeur = new MembreCommunaute() { };
-    private final MembreCommunaute acheteur = new MembreCommunaute() { };
+    private final MembreCommunaute vendeur = new ProsommateurResidentiel("1", "Test", "brest");
+    private final MembreCommunaute acheteur = new ProsommateurResidentiel("1", "Test", "brest");
 
     @BeforeEach
     void donnerDeLArgentALAcheteur() {
@@ -100,7 +100,7 @@ class MarcheEnergieTest {
 
     @Test
     void choisitLaVenteLaMoinsChereEnPremier() throws OffreInvalideException {
-        MembreCommunaute moinsCher = new MembreCommunaute() { };
+        MembreCommunaute moinsCher = new ProsommateurResidentiel("1", "Test", "brest");
         marche.proposerOffre(vente(5, 0.18));
         marche.proposerOffre(new Offre(moinsCher, TypeOffre.VENTE, 5, 0.10, date));
         marche.proposerOffre(achat(5, 0.25));
@@ -173,7 +173,7 @@ class MarcheEnergieTest {
 
     @Test
     void annuleSiLeSoldeEstInsuffisant() throws OffreInvalideException {
-        MembreCommunaute sansArgent = new MembreCommunaute() { };
+        MembreCommunaute sansArgent = new ProsommateurResidentiel("1", "Test", "brest");
         Offre achat = new Offre(sansArgent, TypeOffre.ACHAT, 5, 0.25, date);
         marche.proposerOffre(vente(5, 0.15));
         marche.proposerOffre(achat);

@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
- 
+import fr.agoraenergie.modele.membre.ProsommateurResidentiel;
 /**
  * Données d'exemple pour essayer l'interface.
  * Provisoire : sera remplacée par GestionnaireCommunaute et les vrais membres.
@@ -28,9 +28,7 @@ public class DonneesDemo {
         for (String nom : List.of("Maison Leroy", "Maison Diallo", "Résidence Tilleuls",
                 "Boulangerie Petit", "Garage Moreau")) {
             // Membre provisoire : à remplacer par ProsommateurResidentiel / ProsommateurProfessionnel
-            MembreCommunaute membre = new MembreCommunaute() { };
-            membre.crediter(20);
-            membres.put(nom, membre);
+            MembreCommunaute membre = new ProsommateurResidentiel(nom, nom, "brest");            membres.put(nom, membre);
         }
         try {
             remplirMarche();
