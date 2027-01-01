@@ -1,0 +1,132 @@
+.root {
+    -fx-font-size: 15px;
+    -fx-background-color: white;
+}
+
+.label {
+    -fx-text-fill: #1C2321;
+}
+
+/* Haut et bas de la fenêtre */
+.haut {
+    -fx-pref-height: 64px;
+    -fx-border-color: transparent transparent #DFE3E1 transparent;
+}
+
+.nom-app {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.bas {
+    -fx-background-color: #F2F4F3;
+}
+
+/* Boutons */
+.button {
+    -fx-background-color: white;
+    -fx-text-fill: #1C2321;
+    -fx-border-color: #B9C1BD;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 9px 18px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #F2F4F3;
+}
+
+.button:focus-visible {
+    -fx-border-color: #1E4D40;
+}
+
+.bouton-principal {
+    -fx-background-color: #1E4D40;
+    -fx-text-fill: white;
+    -fx-border-color: #1E4D40;
+}
+
+.bouton-principal:hover {
+    -fx-background-color: #163A30;
+}
+
+/* Onglets : un trait jaune sous l'onglet ouvert */
+.onglet, .onglet-actif {
+    -fx-background-color: transparent;
+    -fx-border-radius: 0;
+    -fx-border-width: 4px 0 4px 0;
+    -fx-border-color: transparent;
+    -fx-padding: 17px 0;
+}
+
+.onglet-actif {
+    -fx-border-color: transparent transparent #E3A008 transparent;
+}
+
+.langue, .langue-active {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 9px;
+}
+
+.langue-active {
+    -fx-font-weight: bold;
+}
+
+.onglet:focus-visible, .onglet-actif:focus-visible, .langue:focus-visible, .langue-active:focus-visible {
+    -fx-underline: true;
+}
+
+/* Textes et listes */
+.titre {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.sous-titre {
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 10px 0;
+    -fx-border-color: transparent transparent #1C2321 transparent;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.cellule {
+    -fx-padding: 9px 0;
+    -fx-border-color: transparent transparent #DFE3E1 transparent;
+}
+
+.scroll-pane, .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Statuts des transactions */
+.statut-ok {
+    -fx-text-fill: #1E4D40;
+}
+
+.statut-attente {
+    -fx-text-fill: #8A5A00;
+}
+
+.statut-refus {
+    -fx-text-fill: #A3271C;
+}
+
+/* Fenêtre "Nouvelle offre" */
+.formulaire {
+    -fx-background-color: white;
+}
+
+.combo-box, .text-field {
+    -fx-background-color: white;
+    -fx-border-color: #B9C1BD;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-pref-height: 38px;
+}
+
+.combo-box:focused, .text-field:focused {
+    -fx-border-color: #1E4D40;
+}
