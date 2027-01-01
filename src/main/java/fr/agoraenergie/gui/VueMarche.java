@@ -7,6 +7,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 import javafx.event.ActionEvent;
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -16,6 +17,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.SVGPath;
 
 /** Vue du marché: les offres en attente et les dernières transactions */
 public class VueMarche extends VBox {
@@ -63,10 +65,24 @@ public class VueMarche extends VBox {
         for (int i = 0; i < offres.size(); i++) {
             Offre offre = offres.get(i);
             double reste = donnees.getMarche().getQuantiteRestante(offre);
-            grille.add(cellule(donnees.nomDe(offre.getEmetteur()), 240, Pos.CENTER_LEFT), 0, i);
-            grille.add(cellule(nombre("%.1f kWh", reste), 110, Pos.CENTER_RIGHT), 1, i);
-            grille.add(cellule(nombre("%.2f €/kWh", offre.getPrixUnitaire()), 130, Pos.CENTER_RIGHT), 2, i);
+            SVGPath icone = new SVGPath();
+            icone.setContent("M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z");
+            icone.getStyleClass().add("icone-retirer");
+            Button retirer = new Button();
+            retirer.setGraphic(icone);
+            retirer.getStyleClass().add("bouton-retirer");
+            retirer.setAccessibleText("Retirer l'offre");
+            retirer.setOnAction(e -> onRetirer(offre));
+
+            grille.add(cellule(donnees.nomDe(offre.getEmetteur()), 170, Pos.CENTER_LEFT), 0, i);
+            grille.add(cellule(nombre("%.1f kWh", reste), 100, Pos.CENTER_RIGHT), 1, i);
+            Label prix = cellule(nombre("%.2f €/kWh", offre.getPrixUnitaire()), 120, Pos.CENTER_RIGHT);
+            prix.getStyleClass().add("cellule-prix");
+            grille.add(prix, 2, i);
+            grille.add(retirer, 3, i);
+            GridPane.setHalignment(retirer, HPos.RIGHT);
         }
+
         if (offres.isEmpty()) {
             grille.add(cellule("Aucune offre", 480, Pos.CENTER_LEFT), 0, 0);
         }
@@ -136,6 +152,11 @@ public class VueMarche extends VBox {
 
     private void onApparier(ActionEvent e) {
         donnees.getMarche().apparier(donnees.getInstant());
+        afficher();
+    }
+
+    private void onRetirer(Offre offre) {
+        donnees.getMarche().retirerOffre(offre);
         afficher();
     }
 

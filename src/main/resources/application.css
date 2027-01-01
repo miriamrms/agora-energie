@@ -130,3 +130,29 @@
 .combo-box:focused, .text-field:focused {
     -fx-border-color: #1E4D40;
 }
+
+.bouton-retirer {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4px;
+    -fx-min-width: 32px;
+    -fx-pref-width: 32px;
+    -fx-max-width: 32px;
+    -fx-text-fill: #C62828;
+    -fx-font-size: 16px;
+    -fx-border-color: transparent transparent #DFE3E1 transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-border-radius: 0;
+    -fx-padding: 9px 4px;
+
+}
+
+.icone-retirer {
+    -fx-fill: #000000;
+    -fx-opacity: 0.5;
+}
+
+.cellule-prix {
+    -fx-padding: 9px 14px 9px 0;
+}
+
