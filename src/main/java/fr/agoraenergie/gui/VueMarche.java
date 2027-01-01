@@ -140,6 +140,7 @@ public class VueMarche extends VBox {
     }
 
     private void onNouvelleOffre(ActionEvent e) {
-        System.out.println("Nouvelle offre");    // provisoire
+        new FenetreOffre(donnees).showAndWait(); //provisoire
+        afficher();
     }
 }
