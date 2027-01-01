@@ -15,11 +15,13 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import java.util.ResourceBundle;
 
 /** Petite fenêtre pour publier une offre de vente ou d'achat. */
 public class FenetreOffre extends Stage {
 
     private final DonneesDemo donnees;
+    private final ResourceBundle textes;
 
     private final ComboBox<String> type = new ComboBox<>();
     private final ComboBox<String> membre = new ComboBox<>();
@@ -27,21 +29,25 @@ public class FenetreOffre extends Stage {
     private final TextField prix = new TextField();
     private final Label erreur = new Label();
 
-    /** @param donnees marché qui reçoit l'offre */
-    public FenetreOffre(DonneesDemo donnees) {
+    /**
+     * @param donnees marché qui reçoit l'offre
+     * @param textes textes dans la langue choisie
+     */
+    public FenetreOffre(DonneesDemo donnees, ResourceBundle textes) {
         this.donnees = donnees;
+        this.textes = textes;
 
         Scene scene = new Scene(creerContenu());
         scene.getStylesheets().add("application.css");
         setScene(scene);
-        setTitle("Nouvelle offre");
+        setTitle(textes.getString("offre.titre"));
         setResizable(false);
         // Bloque la fenêtre principale tant que celle-ci est ouverte
         initModality(Modality.APPLICATION_MODAL);
     }
 
     private VBox creerContenu() {
-        type.getItems().addAll("Vendre", "Acheter");
+        type.getItems().addAll(textes.getString("offre.vendre"), textes.getString("offre.acheter"));
         type.getSelectionModel().selectFirst();
         type.setPrefWidth(220);
         membre.getItems().addAll(donnees.getNomsMembres());
@@ -51,20 +57,21 @@ public class FenetreOffre extends Stage {
         GridPane formulaire = new GridPane();
         formulaire.setHgap(24);
         formulaire.setVgap(14);
-        formulaire.add(new Label("Type"), 0, 0);
+        formulaire.add(new Label(textes.getString("offre.type")), 0, 0);
+        formulaire.add(new Label(textes.getString("offre.membre")), 0, 1);
+        formulaire.add(new Label(textes.getString("offre.quantite")), 0, 2);
+        formulaire.add(new Label(textes.getString("offre.prix")), 0, 3);
+        
         formulaire.add(type, 1, 0);
-        formulaire.add(new Label("Membre"), 0, 1);
         formulaire.add(membre, 1, 1);
-        formulaire.add(new Label("Quantité (kWh)"), 0, 2);
         formulaire.add(quantite, 1, 2);
-        formulaire.add(new Label("Prix (€/kWh)"), 0, 3);
         formulaire.add(prix, 1, 3);
 
         erreur.getStyleClass().add("statut-refus");
 
-        Button annuler = new Button("Annuler");
+        Button annuler = new Button(textes.getString("offre.annuler"));
         annuler.setOnAction(this::onAnnuler);
-        Button publier = new Button("Publier");
+        Button publier = new Button(textes.getString("offre.publier"));
         publier.getStyleClass().add("bouton-principal");
         publier.setOnAction(this::onPublier);
 
@@ -87,7 +94,7 @@ public class FenetreOffre extends Stage {
             donnees.getMarche().proposerOffre(offre);
             close();
         } catch (NumberFormatException | OffreInvalideException ex) {
-            erreur.setText("Entrez une quantité et un prix supérieurs à 0.");
+            erreur.setText(textes.getString("offre.erreur"));
         }
     }
 
