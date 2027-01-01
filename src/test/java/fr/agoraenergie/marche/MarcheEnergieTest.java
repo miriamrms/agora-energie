@@ -140,11 +140,24 @@ class MarcheEnergieTest {
 
     @Test
     void utiliseLaNouvelleStrategie() throws OffreInvalideException {
-        marche.setStrategie((vente, achat, ratio) -> ratio);
+        marche.setStrategie((vente, achat, ratio) -> ratio * 0.11);
         marche.proposerOffre(vente(10, 0.15));
         marche.proposerOffre(achat(5, 0.25));
 
-        assertEquals(2.0, marche.apparier(date).get(0).getPrixUnitaire(), 0.0001);
+        assertEquals(0.22, marche.apparier(date).get(0).getPrixUnitaire(), 0.0001);
+    }
+
+    @Test
+    void gardeLePrixEntreLesDeuxLimites() throws OffreInvalideException {
+        marche.setStrategie((vente, achat, ratio) -> 0.10);
+        marche.proposerOffre(vente(5, 0.15));
+        marche.proposerOffre(achat(5, 0.25));
+        assertEquals(0.15, marche.apparier(date).get(0).getPrixUnitaire(), 0.0001);
+
+        marche.setStrategie((vente, achat, ratio) -> 0.90);
+        marche.proposerOffre(vente(5, 0.15));
+        marche.proposerOffre(achat(5, 0.25));
+        assertEquals(0.25, marche.apparier(date).get(0).getPrixUnitaire(), 0.0001);
     }
 
     // --- accepterOffre et retirerOffre ---

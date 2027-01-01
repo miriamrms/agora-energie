@@ -153,6 +153,8 @@ public class MarcheEnergie implements Negociable {
     private Transaction echanger(Offre vente, Offre achat, LocalDateTime instant) {
         double quantite = Math.min(quantitesRestantes.get(vente), quantitesRestantes.get(achat));
         double prix = strategie.calculerPrix(vente, achat, ratioOffreDemande());
+        // Le prix reste entre le minimum du vendeur et le maximum de l'acheteur
+        prix = Math.max(vente.getPrixUnitaire(), Math.min(achat.getPrixUnitaire(), prix));
         double distance = zone.distanceEntre(vente.getEmetteur(), achat.getEmetteur());
         Transaction transaction = new Transaction(vente.getEmetteur(), achat.getEmetteur(),
                 quantite, prix, zone.calculerPertes(quantite, distance), instant);
