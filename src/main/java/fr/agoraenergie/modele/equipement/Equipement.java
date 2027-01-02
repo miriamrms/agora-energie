@@ -5,18 +5,18 @@ public abstract class Equipement {
     /** nom de l'equipement */
     private final String nom;
     /** la puissance maximale de l'equip */
-    private final double puissNominale;
+    private final double PuissanceNominale;
     /** un reseau qui permet de donner la meteo aux equip */
     private final ZoneReseau zone;
     /** voir si l'appareil est allumée ou pas */
     private boolean actif = true;
-    protected Equipement(String id, String nom, double puissNominale, ZoneReseau zone) {
-        if (id == null || zone == null || puissNominale < 0) {
+    protected Equipement(String id, String nom, double PuissanceNominale, ZoneReseau zone) {
+        if (id == null || zone == null || PuissanceNominale < 0) {
             throw new IllegalArgumentException("equipement invalide");
         }
         this.id = id;
         this.nom = nom;
-        this.puissNominale = puissNominale;
+        this.PuissanceNominale = PuissanceNominale;
         this.zone = zone;
     }
     public String getId(){
@@ -25,8 +25,8 @@ public abstract class Equipement {
     public String getNom() {
         return nom;}
 
-    public double getPuissNominale() {
-        return puissNominale;}
+    public double getPuissanceNominale() {
+        return PuissanceNominale;}
 
     public ZoneReseau getZone() {
         return zone;}
