@@ -10,7 +10,7 @@ public class ProsommateurResidentiel extends MembreCommunaute{
         super(id, nom, adresse);
     }
 
-    /** @return production moins consommation, en kWh */
+    /** @return production moins consommation */
     @Override
     public double calculerBilan() {
         return difference();
